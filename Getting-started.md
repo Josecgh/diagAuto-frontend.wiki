@@ -12,5 +12,6 @@ Make sure you have the following installed:
 # 1. Clone repository:
 `
 git clone https://github.com/Josecgh/diagAuto-frontend
+
 cd diagAuto-frontend
 `
