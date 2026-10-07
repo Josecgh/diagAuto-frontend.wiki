@@ -14,3 +14,7 @@ Make sure you have the following installed:
 git clone https://github.com/Josecgh/diagAuto-frontend
 cd diagAuto-frontend
 ```
+# 2. Install dependencies:
+```
+npm install
+```
