@@ -1,1 +1,2 @@
 # 🚗 DiagAuto frontend wiki!
+Welcome to the documentation hub for the DiagAuto web client, the application for automated fleet management and mechanical fault remote diagnostics. This interface asynchronously consumes services from our DiagAuto REST API
