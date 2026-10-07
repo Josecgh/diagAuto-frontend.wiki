@@ -25,7 +25,7 @@ Visual Studio/                      # (or any parent folder)
 ├── certs/
 │   ├── localhost+2.pem
 │   └── localhost+2-key.pem
-└── project-p5-digital-academy-team1-restaurant-frontend/
+└── diagAuto-frontend/
 ```
 ```
 # From the parent folder of the repository
