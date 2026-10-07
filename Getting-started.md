@@ -10,13 +10,13 @@ Make sure you have the following installed:
 * **Chrome or Edge** — required for specific diagnostic features (Web Speech API / OBD web features)
 
 # 1. Clone repository:
-```
+```bash
 git clone https://github.com/Josecgh/diagAuto-frontend
 cd diagAuto-frontend
 ```
 
 # 2. Install dependencies:
-```
+```bash
 npm install
 ```
 
