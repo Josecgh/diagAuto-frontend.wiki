@@ -8,3 +8,9 @@ Make sure you have the following installed:
 * **DiagAuto Backend** running locally on `https://localhost:8443` — see the backend repository
 * **An IDE of your choice** (VS Code recommended) with the **Angular Language Service** extension installed
 * **Chrome or Edge** — required for specific diagnostic features (Web Speech API / OBD web features)
+
+# 1. Clone repository:
+`
+git clone https://github.com/Josecgh/diagAuto-frontend
+cd diagAuto-frontend
+`
