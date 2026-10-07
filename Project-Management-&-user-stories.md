@@ -2,31 +2,32 @@ Project Management & User Stories (DiagAuto — Private Fleet Tool)
 
 This project was managed using an **Agile methodology** tailored for a solo developer, following a **Personal Scrum/Kanban** framework. I used **Jira** as my central project management tool to plan, track, and prioritize all development tasks across **2 execution cycles (Sprints)**.
 
-👤 Solo Developer Role & Workflow
+## 👤 Solo Developer Role & Workflow
 
 Operating as a single developer meant wearing multiple hats. I managed the entire lifecycle of the application, balancing product definition, software architecture, UI/UX design, and full-stack technical execution:
 
 -   **Product Owner & Scrum Master:** Defined features, wrote user stories, prioritized the backlog, and unblocked technical dependencies.
 -   **Frontend Developer:** Built the Angular 19 client application, managed reactive state with Signals, and handled user-scoped API integration.
 
-⚙️ My Development Process
+## ⚙️ My Development Process
 
 I broke the project down into **2 Sprints**. The primary goal was to build a secure, personal **agenda and availability board** where a registered owner can privately catalog their vehicles and keep track of which ones currently have active breakdowns.
 
-Task Organization
+## Task Organization
 
 Each feature was created as a main User Story in Jira and split into distinct frontend sub-tasks to organize my coding sessions:
 
--   `DA-xx` — Main User Story or Frontend Implementation ticket (views, Angular components, Signals state, HTTP services).
+* `DAF-xx` — Main User Story or Frontend Implementation ticket (views, Angular components, Signals state, HTTP services).
+* `DAB-xx` — Backend story (endpoint, validation, persistence).
 
-🎯 Sprint Goals
+## 🎯 Sprint Goals
 
 | Sprint   | Goal                                                                                                                                                                                                            | Epics Closed                                                              |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Sprint 1 | User Authentication & Private Vehicle Registry: Setup the private user signup/login system and the core vehicle database (CRUD) where all uploaded cars are strictly scoped to the logged-in user.              | User Authentication, Angular Routing, Private Vehicle Catalog, API Setup. |
 | Sprint 2 | Interactive Fault Schedule & Personal Agenda: Implement the visual breakdown toggles (Healthy vs. Faulty), the agenda list view to filter cars by status, and quick-action modals to toggle averías on the fly. | Fault Status Agenda, Status Filters, Quick Status Modals.                 |
 
-📝 User Stories Examples
+## 📝 User Stories Examples
 
 Example 1: Frontend - Personal Fault Status Dashboard (Agenda View)
 
