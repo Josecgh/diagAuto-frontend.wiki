@@ -18,3 +18,12 @@ cd diagAuto-frontend
 ```
 npm install
 ```
+# 3. Create the local HTTPS certificates:
+The backend runs over HTTPS and sends the session in secure cookies (`SameSite=None`), so the frontend must also run over HTTPS. Angular development server looks for the certificates in a `certs` folder next to the repository folder:
+```
+Visual Studio/                      # (or any parent folder)
+├── certs/
+│   ├── localhost+2.pem
+│   └── localhost+2-key.pem
+└── project-p5-digital-academy-team1-restaurant-frontend/
+```
