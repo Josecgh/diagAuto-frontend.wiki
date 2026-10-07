@@ -34,3 +34,4 @@ cd certs
 mkcert -install                     # only the first time: trusts the local CA
 mkcert localhost 127.0.0.1 ::1      # creates localhost+2.pem and localhost+2-key.pem
 ```
+`⚠️ Important: The certificates are never committed. If they are missing, Angular will fallback to plain HTTP, but the authentication session cookies will not work against the HTTPS backend.`
