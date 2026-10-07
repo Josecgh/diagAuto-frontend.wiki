@@ -83,7 +83,7 @@ export const environment = {
 ```
 ng serve
 ```
-o
 ```
 ng serve -o
 ```
+The app starts on `https://localhost:4200` (SSL options configured locally inside angular.json referencing your `../certs/` folder).
