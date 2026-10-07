@@ -57,34 +57,24 @@ export const environment = {
 
 **Framework:** Angular 19+ · **Build tool:** Angular CLI (Esbuild/Vite builder bundle)
 
-### Core
+### Core & state
 
-| Dependency | Version | Purpose |
-|---|---|---|
-| `vue` | `^3.5.41` | Reactive UI framework (Composition API) |
-| `vue-router` | `^5.3.1` | Client-side routing and role-based route guards |
-| `pinia` | `^4.0.3` | Global state management (auth, cart, checkout, offers, last order) |
-| `axios` | `^1.20.0` | HTTP client for the REST API |
+| Dependency | Purpose |
+|---|---|
+| `@angular/core` | Component-based framework using Signals API |
+| `@angular/router` | Client-side routing, lazy loading, and functional route guards |
+| `@angular/common/http` | Built-in HTTP client for REST API interaction and interceptors |
+| `rxjs` | Reactive programming library for stream-based event handling |
 
 ### Styling
 
-| Dependency | Version | Purpose |
-|---|---|---|
-| `tailwindcss` | `^4.3.3` | Utility-first CSS framework (`@theme` design tokens) |
-| `@tailwindcss/vite` | `^4.3.3` | Tailwind integration with Vite |
-
-### Development Tools
-
-| Dependency | Version | Purpose |
-|---|---|---|
-| `vite` | `^8.2.2` | Dev server with hot module replacement and production build |
-| `@vitejs/plugin-vue` | `^6.0.8` | Compiles Vue Single File Components |
+| Dependency | Purpose |
+|---|---|
+| `tailwindcss` | Utility-first CSS framework for interface layouts |
 
 ### Testing
 
-| Dependency | Version | Purpose |
-|---|---|---|
-| `vitest` | `^5.0.0` | Test runner (Vite-native, Jest-compatible API) |
-| `@vue/test-utils` | `^2.5.0` | Mounting and interacting with Vue components in tests |
-| `jsdom` | `^30.1.1` | Simulated browser environment for tests |
-| `@vitest/coverage-v8` | `^5.0.0` | Code coverage reports (v8 provider) |
+| Dependency | Purpose |
+|---|---|
+| `jasmine-core` | Behavior-driven development testing framework |
+| `karma` | Test runner for executing component unit tests |
