@@ -14,10 +14,12 @@ Make sure you have the following installed:
 git clone https://github.com/Josecgh/diagAuto-frontend
 cd diagAuto-frontend
 ```
+
 # 2. Install dependencies:
 ```
 npm install
 ```
+
 # 3. Create the local HTTPS certificates:
 The backend runs over HTTPS and sends the session in secure cookies (`SameSite=None`), so the frontend must also run over HTTPS. Angular development server looks for the certificates in a `certs` folder next to the repository folder:
 ```
@@ -36,3 +38,4 @@ mkcert localhost 127.0.0.1 ::1      # creates localhost+2.pem and localhost+2-ke
 ```
 > ⚠️ Important: The certificates are never committed. If they are missing, Angular will fallback to plain HTTP, but the authentication session cookies will not work against the HTTPS backend.
 
+# 4. Configure the environment:
