@@ -78,3 +78,12 @@ export const environment = {
 |---|---|
 | `jasmine-core` | Behavior-driven development testing framework |
 | `karma` | Test runner for executing component unit tests |
+
+# 5. Run the development server:
+```
+ng serve
+```
+o
+```
+ng serve -o
+```
