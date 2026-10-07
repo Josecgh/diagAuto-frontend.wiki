@@ -27,3 +27,10 @@ Visual Studio/                      # (or any parent folder)
 │   └── localhost+2-key.pem
 └── project-p5-digital-academy-team1-restaurant-frontend/
 ```
+```
+# From the parent folder of the repository
+mkdir certs
+cd certs
+mkcert -install                     # only the first time: trusts the local CA
+mkcert localhost 127.0.0.1 ::1      # creates localhost+2.pem and localhost+2-key.pem
+```
