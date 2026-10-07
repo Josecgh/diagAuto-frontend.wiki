@@ -80,10 +80,29 @@ export const environment = {
 | `karma` | Test runner for executing component unit tests |
 
 # 5. Run the development server:
-```
+```bash
 ng serve
 ```
-```
+```bash
 ng serve -o
 ```
 The app starts on `https://localhost:4200` (SSL options configured locally inside angular.json referencing your `../certs/` folder).
+
+## Common issues
+| Issue | Likely cause |
+|---|---|
+| *"Cannot load fleet data" + net::ERR_CONNECTION_REFUSED* + `net::ERR_CONNECTION_REFUSED` | The backend server is not running, or the apiUrl in your environment file is incorrect. |
+| *Blocked by CORS policy* | The backend only accepts requests from `https://localhost:4200`. Verify that Angular is explicitly serving over HTTPS on port 4200. |
+| *NET::ERR_CERT_AUTHORITY_INVALID* | `mkcert -install` was not executed properly, or your browser needs a full restart to trust the newly created local CA certificate. |
+| *Login returns 403 / Session cookies not saved* | The browser blocks cross-site cookies on localhost. In Chrome, click the eye icon in the address bar and explicitly allow cookies for `localhost:8443`. |
+
+## Useful commands
+
+```bash
+npm run dev             # start the dev server
+npm run build           # production build in /dist
+npm run preview         # serve the production build locally
+npm run test            # run the whole test suite once
+npm run test:watch      # run tests in watch mode while developing
+npm run test:coverage   # run tests with coverage report (terminal + coverage/index.html)
+```
