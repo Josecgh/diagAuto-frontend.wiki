@@ -11,7 +11,7 @@ Operating as a single developer meant wearing multiple hats. I managed the entir
 
 ## ⚙️ My Development Process
 
-I broke the project down into **2 Sprints**. The primary goal was to build a secure, personal **agenda and availability board** where a registered owner can privately catalog their vehicles and keep track of which ones currently have active breakdowns.
+I broke the project down into **2 Sprints**. The primary goal was to build a secure, personal agenda and availability board with a strict dual-role permission system: Regular Users can only manage their own cars, while the Admin can oversee the global fleet status.
 
 ## Task Organization
 
@@ -25,7 +25,7 @@ Each feature was created as a main User Story in Jira and split into distinct fr
 | Sprint   | Goal                                                                                                                                                                                                            | Epics Closed                                                              |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Sprint 1 | User Authentication & Private Vehicle Registry: Setup the private user signup/login system and the core vehicle database (CRUD) where all uploaded cars are strictly scoped to the logged-in user.              | User Authentication, Angular Routing, Private Vehicle Catalog, API Setup. |
-| Sprint 2 | Interactive Fault Schedule & Personal Agenda: Implement the visual breakdown toggles (Healthy vs. Faulty), the agenda list view to filter cars by status, and quick-action modals to toggle averías on the fly. | Fault Status Agenda, Status Filters, Quick Status Modals.                 |
+| Sprint 2 | **Role-Scoped Agenda & Global Admin View**: Implement the visual breakdown toggles, the user-specific personal agenda, and the global admin overview dashboard. | Fault Status Agenda, Role Guards, Admin Master Control.                 |
 
 ## 📝 User Stories Examples
 
