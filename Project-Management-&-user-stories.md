@@ -24,7 +24,7 @@ Each feature was created as a main User Story in Jira and split into distinct fr
 
 | Sprint   | Goal                                                                                                                                                                                                            | Epics Closed                                                              |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Sprint 1 | User Authentication & Private Vehicle Registry: Setup the private user signup/login system and the core vehicle database (CRUD) where all uploaded cars are strictly scoped to the logged-in user.              | User Authentication, Angular Routing, Private Vehicle Catalog, API Setup. |
+| Sprint 1 | **User Authentication & Private Vehicle Registry**: Setup the private user signup/login system and the core vehicle database (CRUD) where all uploaded cars are strictly scoped to the logged-in user.              | User Authentication, Angular Routing, Private Vehicle Catalog, API Setup. |
 | Sprint 2 | **Role-Scoped Agenda & Global Admin View**: Implement the visual breakdown toggles, the user-specific personal agenda, and the global admin overview dashboard. | Fault Status Agenda, Role Guards, Admin Master Control.                 |
 
 ## 📝 User Stories Examples
