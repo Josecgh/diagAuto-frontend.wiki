@@ -24,7 +24,7 @@ Cada funcionalidad se creó como una Historia de Usuario principal en Jira y se 
 | Sprint   | Objetivo | Épicas cerradas |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Sprint 1 | **Autenticación de usuario y registro privado de vehículos**: Configuración del sistema privado de registro/login de usuarios y la base de datos principal de vehículos (CRUD), donde todos los coches subidos están estrictamente vinculados al usuario autenticado. | Autenticación de Usuario, Enrutamiento en Angular, Catálogo Privado de Vehículos, Configuración de la API. |
-| Sprint 2 | **Agenda Personal y Calendario Interactivo de Averías:**: Implementación de los selectores visuales de estado (Sano vs. Averiado), la vista de agenda en lista para filtrar coches por estado y modales de acción rápida para alternar averías al vuelo. | Agenda de Estado de Averías, Filtros de Estado, Modales de Acción Rápida. |
+| Sprint 2 | **Agenda Personal y Calendario Interactivo de Averías**: Implementación de los selectores visuales de estado (Sano vs. Averiado), la vista de agenda en lista para filtrar coches por estado y modales de acción rápida para alternar averías al vuelo. | Agenda de Estado de Averías, Filtros de Estado, Modales de Acción Rápida. |
 
 ## 📝 Ejemplos de historias de usuario
 Ejemplo 1: Frontend - Panel Visual del Estado de Averías (Vista de Agenda)
