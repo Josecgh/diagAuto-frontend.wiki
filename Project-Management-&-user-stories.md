@@ -7,24 +7,25 @@ Este proyecto se gestionó utilizando una **metodología Agile** adaptada para u
 Operar como desarrollador único significó asumir múltiples roles. Gestioné el ciclo de vida completo de la aplicación, equilibrando la definición del producto, la arquitectura del software, el diseño de UI/UX y la ejecución técnica full-stack:
 
 -   **Product Owner & Scrum Master:** Definí las funcionalidades, redacté las historias de usuario, prioricé el backlog y desbloqueé las dependencias técnicas.
--   **Desarrollador frontend:** Construí la aplicación cliente en Angular 19, gestioné el estado reactivo con Signals y me encargué de la integración de la API restringida al ámbito del usuario.
+-   **Desarrollador frontend:** Construí la aplicación cliente en Angular 19, gestioné el estado reactivo del inventario con Signals e implementé las barreras de pago (Paywalls) en la interfaz.
+
 
 ## ⚙️ Mi proceso de desarrollo
 
-Dividí el proyecto en **2 Sprints**. El objetivo principal era construir una agenda de disponibilidad y un tablero visual seguro y personal, con un sistema estricto de permisos de doble rol: los Usuarios Normales solo pueden gestionar sus propios coches, mientras que el Administrador puede supervisar el estado de la flota global.
+Dividí el proyecto en **2 Sprints**. El objetivo principal era construir una agenda privada donde cada usuario registrado controle sus propios vehículos, integrando un **límite de control de flota (Plan Gratuito vs. Plan Premium)** basado en la cantidad de registros.
 
 ## Organizador de tareas
 
 Cada funcionalidad se creó como una Historia de Usuario principal en Jira y se dividió en subtareas técnicas específicas para organizar mis sesiones de programación:
-* `DAF-xx` — Historia Principal o Ticket de Implementación Frontend (vistas, componentes de Angular, estado con Signals, servicios HTTP).
-* `DAB-xx` — Historia Backend (endpoint, validación, persistencia).
+* `DAF-xx` — Historia principal o ticket de implementación frontend (vistas, componentes de Angular, estado con Signals, servicios HTTP).
+* `DAB-xx` — Historia backend (endpoint de vehículos del usuario, validación del conteo en servidor, persistencia).
 
 ## 🎯 Objetivos del Sprint
 
 | Sprint   | Objetivo | Épicas cerradas |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Sprint 1 | **Autenticación de usuario y registro privado de vehículos**: Configuración del sistema privado de registro/login de usuarios y la base de datos principal de vehículos (CRUD), donde todos los coches subidos están estrictamente vinculados al usuario autenticado. | Autenticación de Usuario, Enrutamiento en Angular, Catálogo Privado de Vehículos, Configuración de la API. |
-| Sprint 2 | **Agenda Personal y Calendario Interactivo de Averías**: Implementación de los selectores visuales de estado (Sano vs. Averiado), la vista de agenda en lista para filtrar coches por estado y modales de acción rápida para alternar averías al vuelo. | Agenda de Estado de Averías, Filtros de Estado, Modales de Acción Rápida. |
+| Sprint 1 | **Autenticación y Agenda de Vehículos Base**: Configuración del sistema de registro/login de usuarios y la base de datos de vehículos (CRUD) privada, donde cada usuario solo accede a sus propios datos. | Autenticación de Usuario, Enrutamiento en Angular, Catálogo Privado de Vehículos. |
+| Sprint 2 | **Control de Límite Freemium y Pago**: Implementación de la lógica de bloqueo al intentar registrar un 5.º vehículo, diseño de la pantalla de pago/suscripción y alertas visuales de estado de averías. | Límite Freemium, Pasarela de Pago, Alertas de Estado. |
 
 ## 📝 Ejemplos de historias de usuario
 Ejemplo 1: Frontend - Panel Visual del Estado de Averías (Vista de Agenda)
