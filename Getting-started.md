@@ -15,7 +15,7 @@ git clone https://github.com/Josecgh/diagAuto-frontend
 cd diagAuto-frontend
 ```
 
-# 2. Instala dependencias:
+# 2. Instalar dependencias:
 ```bash
 npm install
 ```
