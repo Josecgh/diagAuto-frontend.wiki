@@ -18,3 +18,44 @@
 
 * **Protección de rutas**: Las rutas privadas (`/dashboard`, `/vehicles/new`, `/checkout`) están protegidas mediante una guarda funcional `authGuard` que verifica que el rol sea `ROLE_USER`.
 * **Protección inversa**: Las rutas `/login` y `/register` usan una guarda que redirige automáticamente al `/dashboard` si un usuario ya autenticado intenta entrar en ellas.
+
+## Rutas de navegación:
+```mermaid
+flowchart TD
+    A[Usuario navega a una URL] --> B{¿La ruta existe?}
+    
+    %% Ruta No Existe
+    B -->|No| C{¿Tiene sesión?}
+    C -->|No| L[Vista Login]
+    C -->|Yes| D_Dash[Vista Dashboard / Agenda]
+    
+    %% Ruta Existe
+    B -->|Yes| D{¿Requiere autenticación?}
+    
+    %% Rutas Públicas (Home, Login, Register)
+    D -->|No| F{¿Es ruta exclusiva de Invitados?<br/>login, register}
+    F -->|Yes| F_Check{¿Ya inició sesión?}
+    F_Check -->|Yes| D_Dash
+    F_Check -->|No| V_Pub[Mostrar vista pública]
+    F -->|No| V_Pub
+    
+    %% Rutas Privadas (Dashboard, New Vehicle, Checkout)
+    D -->|Yes| E{¿Tiene sesión activa?}
+    E -->|No| L
+    E -->|Yes| G{¿Intenta añadir vehículo?<br/>/vehicles/new}
+    
+    %% Control Freemium (Paywall)
+    G -->|No| V_Priv[Mostrar vista privada / Agenda]
+    G -->|Yes| H{¿Tiene 4 o más vehículos<br/>y plan básico?}
+    H -->|Yes| P[Pantalla de Pago / Paywall]
+    H -->|No| V_Form[Mostrar Formulario de Registro]
+
+    %% Estilos Visuales para el diagrama
+    classDef public fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef private fill:#bbf,stroke:#333,stroke-width:2px;
+    classDef paywall fill:#fbb,stroke:#333,stroke-width:2px;
+    class L,V_Pub public;
+    class D_Dash,V_Priv,V_Form private;
+    class P paywall;
+
+```
