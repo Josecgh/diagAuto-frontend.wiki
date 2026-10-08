@@ -1,6 +1,6 @@
 # 🚗 DiagAuto frontend wiki!
 Bienvenido a la central de documentación del cliente web de DiagAuto, la aplicación para la gestión automatizada de flotas y telediagnóstico de fallos mecánicos. Esta interfaz consume de forma asíncrona los servicios de nuestra DiagAuto REST API.
-| Page | What you will find |
+| Página | Qué encontrarás |
 |---|---|
 | [Getting Started](Getting-Started) | Requisitos, HTTPS local, instalación, variables de entorno y ejecución de la aplicación |
 | [Project Management & User Stories](Project-Management-&-User-Stories) | Proceso Scrum, sprints, Jira e historias de usuario del frontend |
