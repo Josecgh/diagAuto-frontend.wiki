@@ -1,108 +1,108 @@
-## Requirements
-Make sure you have the following installed:
-* **Angular CLI** — `ng v` (Global installation recommended: `npm install -g @angular/cli`)
-* **Node.js 22 LTS** — `node -v` (Same version used in the CI pipeline)
-* **npm** — `npm -v`
-* **Git**
-* **mkcert** — to create trusted local HTTPS certificates (installation guide)
-* **DiagAuto Backend** running locally on `https://localhost:8443` — see the backend repository
-* **An IDE of your choice** (VS Code recommended) with the **Angular Language Service** extension installed
-* **Chrome or Edge** — required for specific diagnostic features (Web Speech API / OBD web features)
+## Requisitos
+Asegúrate de tener instalado lo siguiente:
+* **Angular CLI** — `ng v` (Se recomienda instalación global: `npm install -g @angular/cli`).
+* **Node.js 22 LTS** — `node -v` (La misma versión utilizada en el pipeline de CI).
+* **npm** — `npm -v`.
+* **Git**.
+* **mkcert** — para crear certificados HTTPS locales de confianza (guía de instalación).
+* **DiagAuto Backend** ejecutándose localmente en `https://localhost:8443` — consulta el repositorio del backend.
+* **Un IDE de tu elección** (Se recomienda VSCode) con la extensión **Angular Language Service** instalada.
+* **Chrome o Edge** — • necesario para características específicas de diagnóstico (Web Speech API / funciones web OBD).
 
-# 1. Clone repository:
+# 1. Clonar repositorio:
 ```bash
 git clone https://github.com/Josecgh/diagAuto-frontend
 cd diagAuto-frontend
 ```
 
-# 2. Install dependencies:
+# 2. Instala dependencias:
 ```bash
 npm install
 ```
 
-# 3. Create the local HTTPS certificates:
-The backend runs over HTTPS and sends the session in secure cookies (`SameSite=None`), so the frontend must also run over HTTPS. Angular development server looks for the certificates in a `certs` folder next to the repository folder:
+# 3. Crear los certificados HTTPS locales:
+El backend se ejecuta a través de HTTPS y envía la sesión en cookies seguras (`SameSite=None`), por lo que el frontend también debe ejecutarse bajo HTTPS. El servidor de desarrollo de Angular busca los certificados en una carpeta `certs` ubicada junto a la carpeta del repositorio:
 ```
-Visual Studio/                      # (or any parent folder)
+Visual Studio/                      # (o cualquier carpeta padre)
 ├── certs/
 │   ├── localhost+2.pem
 │   └── localhost+2-key.pem
 └── diagAuto-frontend/
 ```
 ```
-# From the parent folder of the repository
+# Desde la carpeta padre del repositorio
 mkdir certs
 cd certs
-mkcert -install                     # only the first time: trusts the local CA
-mkcert localhost 127.0.0.1 ::1      # creates localhost+2.pem and localhost+2-key.pem
+mkcert -install                     # Solo la primera vez: confía en la CA local
+mkcert localhost 127.0.0.1 ::1      # Crea localhost+2.pem y localhost+2-key.pem
 ```
-> ⚠️ Important: The certificates are never committed. If they are missing, Angular will fallback to plain HTTP, but the authentication session cookies will not work against the HTTPS backend.
+> ⚠️ Importante: Los certificados nunca se suben al repositorio (no se hace commit). Si faltan, Angular volverá a HTTP normal, pero las cookies de sesión de autenticación no funcionarán contra el backend HTTPS.
 
-# 4. Configure the environment:
-Angular uses the `src/environments/` folder for configuration.
-Create your local environment file from the template:
+# 4. Configurar el entorno:
+Angular utiliza la carpeta `src/environments/` para la configuración.
+Crea tu archivo de entorno local a partir de la plantilla:
 ```
 cp src/environments/environment.example.ts src/environments/environment.development.ts
 ```
-> Set the backend URL (HTTPS) inside `environment.development.ts`:
+> Configura la URL del backend (HTTPS) dentro de `environment.development.ts`:
 ```
 export const environment = {
   production: false,
   apiUrl: 'https://localhost:8443'
 };
 ```
-> Never store production private keys or credentials inside environment files as they end up in the public browser bundle.
+> Nunca guardes claves privadas o credenciales de producción dentro de los archivos de entorno, ya que terminan expuestas en el código público del navegador.
 
-## Dependencies list:
+## Lista de dependencias:
 
-**Framework:** Angular 19+ · **Build tool:** Angular CLI (Esbuild/Vite builder bundle)
+**Framework:** Angular 19+ · **Herramienta de compilación:** Angular CLI (Esbuild/Vite builder bundle)
 
-### Core & state
+### Núcleo y estado (Core & state)
 
-| Dependency | Purpose |
+| Dependencia | Propósito |
 |---|---|
-| `@angular/core` | Component-based framework using Signals API |
-| `@angular/router` | Client-side routing, lazy loading, and functional route guards |
-| `@angular/common/http` | Built-in HTTP client for REST API interaction and interceptors |
-| `rxjs` | Reactive programming library for stream-based event handling |
+| `@angular/core` | Framework basado en componentes que utiliza la API de Signals |
+| `@angular/router` | Enrutamiento en el lado del cliente, carga perezosa (lazy loading) y guardas de ruta funcionales |
+| `@angular/common/http` | Cliente HTTP integrado para la interacción con la API REST e interceptores |
+| `rxjs` | Librería de programación reactiva para el manejo de flujos de eventos |
 
-### Styling
+### Estilos (Styling)
 
-| Dependency | Purpose |
+| Dependencia | Propósito |
 |---|---|
-| `tailwindcss` | Utility-first CSS framework for interface layouts |
+| `tailwindcss` | Framework de CSS basado en utilidades para el diseño de la interfaz |
 
-### Testing
+### Pruebas (Testing)
 
-| Dependency | Purpose |
+| Dependencia | Propósito |
 |---|---|
-| `jasmine-core` | Behavior-driven development testing framework |
-| `karma` | Test runner for executing component unit tests |
+| `jasmine-core` | Framework de desarrollo guiado por comportamiento (BDD) para pruebas |
+| `karma` | Ejecutor de pruebas (test runner) para los tests unitarios de los componentes |
 
-# 5. Run the development server:
+# 5. Ejecutar el servidor de desarrollo:
 ```bash
 ng serve
 ```
 ```bash
 ng serve -o
 ```
-The app starts on `https://localhost:4200` (SSL options configured locally inside angular.json referencing your `../certs/` folder).
+La aplicación se iniciará en `https://localhost:4200` (las opciones SSL se configuran localmente dentro de `angular.json` haciendo referencia a la carpeta `../certs/`).
 
-## Common issues
-| Issue | Likely cause |
+## Problemas comunes
+| Problema | Causa probable |
 |---|---|
-| *"Cannot load fleet data" + net::ERR_CONNECTION_REFUSED* + `net::ERR_CONNECTION_REFUSED` | The backend server is not running, or the apiUrl in your environment file is incorrect. |
-| *Blocked by CORS policy* | The backend only accepts requests from `https://localhost:4200`. Verify that Angular is explicitly serving over HTTPS on port 4200. |
-| *NET::ERR_CERT_AUTHORITY_INVALID* | `mkcert -install` was not executed properly, or your browser needs a full restart to trust the newly created local CA certificate. |
-| *Login returns 403 / Session cookies not saved* | The browser blocks cross-site cookies on localhost. In Chrome, click the eye icon in the address bar and explicitly allow cookies for `localhost:8443`. |
+| *"Cannot load fleet data" + net::ERR_CONNECTION_REFUSED* + `net::ERR_CONNECTION_REFUSED` | El servidor del backend no se está ejecutando, o la `apiUrl` en tu archivo de entorno es incorrecta. |
+| *Blocked by CORS policy* | El backend solo acepta peticiones desde `https://localhost:4200`. Verifica que Angular se esté sirviendo explícitamente a través de HTTPS en el puerto 4200. |
+| *NET::ERR_CERT_AUTHORITY_INVALID* | No se ejecutó correctamente `mkcert -install` o tu navegador necesita un reinicio completo para confiar en el nuevo certificado de la CA local. |
+| *Login returns 403 / Session cookies not saved* | El navegador bloquea las cookies de sitios cruzados en localhost. En Chrome, haz clic en el icono del ojo en la barra de direcciones y permite explícitamente las cookies para `localhost:8443`. |
 
 ## Useful commands
 
 ```bash
-npm run dev             # start the dev server
-npm run build           # production build in /dist
-npm run preview         # serve the production build locally
-npm run test            # run the whole test suite once
-npm run test:watch      # run tests in watch mode while developing
-npm run test:coverage   # run tests with coverage report (terminal + coverage/index.html)
+npm run dev             # Iniciar el servidor de desarrollo
+npm run build           # Compilación de producción en la carpeta /dist
+npm run preview         # Servir la compilación de producción localmente
+npm run test            # Ejecutar toda la suite de pruebas una vez
+npm run test:watch      # Ejecutar pruebas en modo observador (watch) durante el desarrollo
+npm run test:coverage   # Ejecutar pruebas con reporte de cobertura (terminal + coverage/index.html)
 ```
