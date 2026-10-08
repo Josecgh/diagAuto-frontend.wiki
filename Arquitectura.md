@@ -97,5 +97,5 @@ src/
 
 ## 💡 Estándar de nombres aplicado para DiagAuto:
 
-1. **Separación Clara**: Las carpetas dentro de `features/` dividen las partes internas del código. Las `**pages/**` contienen los componentes que se cargan directamente al cambiar de URL en el navegador. Los `**components/**` son las piezas visuales internas que se importan dentro de esas páginas (cuerpo, cabecera, barras de control).
+1. **Separación Clara**: Las carpetas dentro de `features/` dividen las partes internas del código. Las **`pages/`** contienen los componentes que se cargan directamente al cambiar de URL en el navegador. Los `**components/**` son las piezas visuales internas que se importan dentro de esas páginas (cuerpo, cabecera, barras de control).
 1. **Servicios Locales**: Cada característica (`auth`, `vehicles`, `billing`) tiene sus propios servicios a mano para realizar llamadas HTTP y controlar sus propias Signals, evitando tener un único archivo de estado gigantesco e inmantenible.
