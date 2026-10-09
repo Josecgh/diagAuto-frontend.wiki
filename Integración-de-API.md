@@ -65,3 +65,10 @@ El servicio `vehicle.service.ts` se encarga de interceptar y mapear esta respues
 | `400` (Bad Request) | Mensajes de validación de campos en tiempo real (matrícula duplicada o formato inválido). Los datos ingresados en el formulario se preservan intactos. |
 | `401` (Unauthorized) | El interceptor ejecuta la ruta de refresco de sesión en segundo plano. Si falla, limpia las Signals de autenticación y fuerza la redirección a `/login`. |
 | `403` (Forbidden) | Se activa al intentar registrar un 5.º coche bajo un plan básico (`FREE_TIER`). El interceptor bloquea la petición y el enrutador fuerza de inmediato la carga de la vista del **Paywall**. |
+
+***
+
+## Mocks temporales todavía en uso
+| Ubicación del archivo mock | Recurso que sustituye | Razón de uso |
+|---|---|---|
+| `src/app/mocks/billing-checkout.json` | Simulación de la pasarela de pago | Endpoint de cobros reales de Stripe/PayPal no integrado en esta etapa del proyecto. |
