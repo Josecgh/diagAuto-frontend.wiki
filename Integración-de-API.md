@@ -44,6 +44,7 @@ Los estados internos de la interfaz se normalizan mediante diccionarios y consta
 |---|---|---|
 | Estado de avería | `Averiado` | `FAULTY` |
 | Estado de avería | `Operativo` | `HEALTHY` |
+
 | Backend `accountStatus` | Etiqueta mostrada al propietario en DiagAuto |
 |---|---|
 | `FREE_TIER` | Plan gratuito (Máximo 4 coches) |
