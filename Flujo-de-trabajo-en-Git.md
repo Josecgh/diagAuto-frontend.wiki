@@ -16,7 +16,7 @@ gitGraph
 
 ***
 
-##⚙️ Configuración inicial de desarrollo (Solo una vez)
+## ⚙️ Configuración inicial de desarrollo (Solo una vez)
 ```bash
 git clone https://github.com/diagAuto-frontend
 cd diagAuto-frontend
