@@ -11,6 +11,6 @@ Bienvenido a la central de documentación del cliente web de DiagAuto, la aplica
 | [Seguridad y autenticación](Seguridad-y-autenticación) | Cookies de sesión, refresco de tokens, XSRF y guardas de rutas (route guards) |
 | [Integración de API](Integración-de-API) | Endpoints consumidos por cada servicio y mapeo de datos |
 | [Testing](Testing) | Ejecución de pruebas, cobertura (coverage), CI y convenciones |
-| [Flujo de trabajo de Git](Flujo-de-trabajo-de-Git) | Fork, ramas, commits y Pull Requests |
+| [Flujo de trabajo en Git](Flujo-de-trabajo-en-Git) | Fork, ramas, commits y Pull Requests |
 
 ---
