@@ -5,9 +5,9 @@ Bienvenido a la central de documentación del cliente web de DiagAuto, la aplica
 | [Getting Started](Getting-Started) | Requisitos, HTTPS local, instalación, variables de entorno y ejecución de la aplicación |
 | [Project Management & User Stories](Project-Management-&-User-Stories) | Proceso Scrum, sprints, Jira e historias de usuario del frontend |
 | [Analysis and Diagrams](Analysis-and-Diagrams) | Roles y rutas, flujos de usuario, ciclo de vida de los pedidos y prototipo |
-| [Architecture](Architecture) | Capas, flujo de datos y estructura de carpetas |
-| [Design System & UI](Design-System-&-UI) | Design tokens, tipografía, Tailwind y convenciones de nomenclatura |
-| [Accessibility & Responsive](Accessibility-&-Responsive) | Técnicas de accesibilidad y puntos de interrupción (breakpoints) |
+| [Arquitectura](Arquitectura) | Capas, flujo de datos y estructura de carpetas |
+| [Sistema de diseño y UI](Sistema de diseño-y-UI) | Design tokens, tipografía, Tailwind y convenciones de nomenclatura |
+| [Acesibilidad y Responsibidad](Accessibility-&-Responsive) | Técnicas de accesibilidad y puntos de interrupción (breakpoints) |
 | [Security & Authentication](Security-&-Authentication) | Cookies de sesión, refresco de tokens, XSRF y guardas de rutas (route guards) |
 | [API Integration](API-Integration) | Endpoints consumidos por cada servicio y mapeo de datos |
 | [Testing](Testing) | Ejecución de pruebas, cobertura (coverage), CI y convenciones |
