@@ -28,8 +28,11 @@ La interfaz de DiagAuto está construida bajo la filosofía **Mobile-First** uti
 ### Puntos de interrupción aplicados (Breakpoints)
 | Breakpoints | Ancho de pantalla | Cambios y Adaptaciones en DiagAuto |
 |---|---|---|
-| Móvil (base) | `< 640px` | Columna única en la agenda, espaciados compactos y menú de navegación colapsado. |
-| Pequeño (sm) | `≥ 640px` | Márgenes internos más amplios; la cuadrícula de la agenda (`agenda-grid`) se divide en 2 columnas. |
-| Tableta (md) | `< 1024px` | Reducción de la escala tipográfica técnica de los encabezados de la página (`h1` a 28px, `h2` a 22px). |
-| Escritorio (lg) | `≥ 1024px` | Encabezados a tamaño completo, visualización de la agenda en 3 columnas y ancho máximo del contenedor limitado a 1200px. |
-| Escritorio Grande (xl) | `≥ 1280px` | Se despliega el menú de navegación completo en la cabecera; por debajo de este ancho se oculta tras el botón de menú móvil. |
+| **Móvil (base)** | `< 640px` | Columna única en la agenda, espaciados compactos y menú de navegación colapsado. |
+| **Pequeño (sm)** | `≥ 640px` | Márgenes internos más amplios; la cuadrícula de la agenda (`agenda-grid`) se divide en 2 columnas. |
+| **Tableta (md)** | `< 1024px` | Reducción de la escala tipográfica técnica de los encabezados de la página (`h1` a 28px, `h2` a 22px). |
+| **Escritorio (lg)** | `≥ 1024px` | Encabezados a tamaño completo, visualización de la agenda en 3 columnas y ancho máximo del contenedor limitado a 1200px. |
+| **Escritorio Grande (xl)** | `≥ 1280px` | Se despliega el menú de navegación completo en la cabecera; por debajo de este ancho se oculta tras el botón de menú móvil. |
+
+* **Ancho mínimo soportado**: 320px (Pantallas de smartphones compactos).
+* **Enfoque prioritario**: El cuerpo principal de la agenda de vehículos está optimizado para permitir interacciones completas mediante pulsaciones con una sola mano.
