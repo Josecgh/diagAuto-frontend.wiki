@@ -49,3 +49,19 @@ Los estados internos de la interfaz se normalizan mediante diccionarios y consta
 |---|---|
 | `FREE_TIER` | Plan gratuito (Máximo 4 coches) |
 | `PREMIUM_TIER` | Plan premium (Flota ilimitada) |
+
+***
+
+## Paginación en Angular
+El backend devuelve la estructura de paginación nativa de Spring Framework (`Page<T>`) que incluye las propiedades `content`, `totalElements`, `totalPages` y `number`.
+El servicio `vehicle.service.ts` se encarga de interceptar y mapear esta respuesta utilizando operadores de **RxJS** (como `map`), normalizándola en un formato de interfaz limpio de TypeScript: `{ items, page, size, totalItems, totalPages }`. De este modo, los componentes de la interfaz de la agenda consumen los datos de forma agnóstica a la tecnología del servidor.
+
+***
+
+## Manejo centralizado de errores
+| Código de estado | Comportamiento en el frontend de DiagAuto |
+|---|---|
+| **Error de Red / Servidor Caído** | Se despliega un banner de alerta con `role="alert"` que dice: "_No se ha podido conectar con el servicio de DiagAuto_", activando un botón de reintento masivo.|
+| `400` (Bad Request) | Mensajes de validación de campos en tiempo real (matrícula duplicada o formato inválido). Los datos ingresados en el formulario se preservan intactos. |
+| `401` (Unauthorized) | El interceptor ejecuta la ruta de refresco de sesión en segundo plano. Si falla, limpia las Signals de autenticación y fuerza la redirección a `/login`. |
+| `403` (Forbidden) | Se activa al intentar registrar un 5.º coche bajo un plan básico (`FREE_TIER`). El interceptor bloquea la petición y el enrutador fuerza de inmediato la carga de la vista del **Paywall**. |
